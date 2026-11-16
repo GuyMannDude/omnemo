@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **The bar widget no longer shows `𝍇 ?` for a minute after it loads (#2).**
+  Its first `omnemo stats --json` run can race the plugin hot-load and
+  fail; the widget then showed `?` until the next refresh 60 s later. Now
+  it shows `𝍇 …` until the first run answers, retries a failed first run
+  once after about 3 s, and shows `?` only if that retry fails too. Later
+  refreshes are unchanged: a failure shows `?` straight away.
 - **The memory skill's "where we left off" search now finds the note.**
   `search` is a literal text match, but the skill told agents to add the
   project name to the search words, which makes it miss every time. The

@@ -8,15 +8,22 @@ import qs.Ui
 // read from `omnemo stats --json` once a minute (and on click).
 //
 // Degrades honestly: if the CLI is missing or errors, the widget shows
-// "mem ?" rather than a stale or invented number.
+// "𝍇 ?" rather than a stale or invented number. Until the first run
+// answers it shows "𝍇 …"; a failed first run is retried once after ~3 s
+// before "?" appears, because that run can race the plugin hot-load (#2).
 BarWidget {
   id: root
   moduleName: "omnemo.memory"
 
-  property int memoryCount: -1
+  // -2 = the first run has not answered yet, -1 = the CLI failed.
+  property int memoryCount: -2
   property int learnedToday: 0
+  property bool runFailed: false
+  property bool retried: false
 
-  readonly property string displayText: memoryCount < 0
+  readonly property string displayText: memoryCount === -2
+    ? "𝍇 …"
+    : memoryCount < 0
     ? "𝍇 ?"
     : (learnedToday > 0
         ? "𝍇 " + memoryCount + " +" + learnedToday
@@ -25,7 +32,21 @@ BarWidget {
   readonly property int refreshIntervalSec: 60
 
   function refresh() {
-    if (!statsProcess.running) statsProcess.running = true
+    if (statsProcess.running) return
+    root.runFailed = false
+    statsProcess.running = true
+  }
+
+  function failed() {
+    // A failed run can report twice (exit code and empty output): count it once.
+    if (root.runFailed) return
+    root.runFailed = true
+    if (root.memoryCount === -2 && !root.retried) {
+      root.retried = true
+      retryTimer.start()
+      return
+    }
+    root.memoryCount = -1
   }
 
   function applyStats(text) {
@@ -34,7 +55,7 @@ BarWidget {
       root.memoryCount = s.memory_count
       root.learnedToday = s.learned_today
     } catch (e) {
-      root.memoryCount = -1
+      root.failed()
     }
   }
 
@@ -49,8 +70,15 @@ BarWidget {
       onStreamFinished: root.applyStats(text)
     }
     onExited: function(exitCode) {
-      if (exitCode !== 0) root.memoryCount = -1
+      if (exitCode !== 0) root.failed()
     }
+  }
+
+  Timer {
+    id: retryTimer
+    interval: 3000
+    repeat: false
+    onTriggered: root.refresh()
   }
 
   Timer {
