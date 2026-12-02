@@ -15,7 +15,7 @@
   "tagline": "One shared memory for every AI agent harness on an Omarchy computer. Save in one, recall in any.",
   "summary": "Omnemo is a small local memory server for the AI coding agents on an Omarchy Linux computer. It stores memories in one SQLite file, embeds them with a local model, and serves four MCP tools (save, recall, search, forget) over stdio. `omnemo setup` registers that server with Claude Code, Codex, OpenCode, Crush and Gemini CLI and reads each registration back, and installs a memory skill that tells the agents when to save and when to recall. So a fact Claude Code saved is recalled by Codex the next day.",
   "version": "0.2.1",
-  "version_note": "Install from GitHub main (INSTALL.md); main is 0.2.1, tagged v0.2.1 (2026-12-01). The PyPI package `omnemo` is 0.2.0, older than main: do not `pip install omnemo`.",
+  "version_note": "Install from GitHub main (INSTALL.md); main is 0.2.1, tagged v0.2.1 (2026-12-01). The PyPI package `omnemo` is 0.2.1, the same code as the v0.2.1 tag.",
   "license": "MIT",
   "homepage": "https://projectsparks.ai/omnemo",
   "source": "https://github.com/GuyMannDude/omnemo",
@@ -132,7 +132,7 @@
   "common_questions": [
     {"q": "What does Omnemo do?", "a": "It gives every AI coding agent on an Omarchy computer one shared memory. Claude Code, Codex, OpenCode, Crush and Gemini all talk to the same store over MCP, so what one saves, the others can recall."},
     {"q": "How do I install it?", "a": "Follow INSTALL.md: a Python virtual environment, `pip install git+https://github.com/GuyMannDude/omnemo`, a link into ~/.local/bin, then `omnemo setup`. No sudo. Or ask your Omarchy agent: \"Install Omnemo — follow INSTALL.md.\""},
-    {"q": "Can I pip install omnemo?", "a": "No. The PyPI package is 0.2.0, older than main. Install from GitHub main as INSTALL.md shows."},
+    {"q": "Can I pip install omnemo?", "a": "The PyPI package is 0.2.1, the same code as the v0.2.1 tag, so it installs the released version. The tested path is still INSTALL.md: it installs from GitHub main into a venv and gives updates one path."},
     {"q": "Where are my memories stored?", "a": "In ~/.local/share/omnemo/store.db, on your computer. Omnemo never sends them anywhere. To wipe everything, copy that folder somewhere safe and delete it."},
     {"q": "Which agents does it work with?", "a": "Claude Code, Codex, OpenCode, Crush and Gemini CLI get the MCP server. Pi gets the memory skill only; its MCP registration is not supported yet."},
     {"q": "I installed it but my agent does not see the tools.", "a": "Start a NEW session: one that was already open when setup ran does not see the server. Then run `omnemo setup` again and read its rows; any FAIL row says what to fix. For Gemini, the server shows as Disabled until you trust the folder you run Gemini in."},
@@ -174,7 +174,7 @@
 
   "getting_the_most_out_of_it": {
     "install": [
-      "python3 -m venv ~/.local/share/omnemo-venv && ~/.local/share/omnemo-venv/bin/pip install git+https://github.com/GuyMannDude/omnemo && mkdir -p ~/.local/bin && ln -sf ~/.local/share/omnemo-venv/bin/omnemo ~/.local/bin/omnemo   (not pip install omnemo: PyPI is 0.2.0, older than main)",
+      "python3 -m venv ~/.local/share/omnemo-venv && ~/.local/share/omnemo-venv/bin/pip install git+https://github.com/GuyMannDude/omnemo && mkdir -p ~/.local/bin && ln -sf ~/.local/share/omnemo-venv/bin/omnemo ~/.local/bin/omnemo",
       "omnemo setup   (get your human's yes first: it registers the MCP server with each installed harness, links the memory skill, and enables a login service; every harness row must read ok)",
       "Open a NEW agent session: one that was open during setup does not see Omnemo"
     ],

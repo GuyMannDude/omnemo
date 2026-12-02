@@ -1,5 +1,14 @@
 # Omnemo Changelog
 
+## Unreleased
+
+- **0.2.1 is on PyPI.** The PyPI package `omnemo` now carries 0.2.1, built
+  from the v0.2.1 tag. The "do not `pip install omnemo`" notes are out of
+  INSTALL.md, llms.txt, robot.info and robot.install. The documented
+  install is unchanged: GitHub `main` into a venv. A full install from the
+  PyPI package (with its dependencies, then `omnemo setup`) has not been
+  run on a test box. Docs only, no code change.
+
 ## 0.2.1 — 2026-12-01
 
 - **Last release check, run on the real laptop (2026-12-01).** After the

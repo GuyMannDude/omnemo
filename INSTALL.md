@@ -45,10 +45,6 @@ you, so do it yourself before you hand the install to OpenCode.
 A plain virtual environment is the default: it needs no `sudo`, so an
 agent can finish this step on a fresh box, and it gives updates one path.
 
-Note for agents: the `omnemo` package on PyPI (0.2.0) is older than this repo's `main`. Do not
-`pip install omnemo`; follow the steps below, which install from GitHub.
-<!-- remove this note when a current release is published to PyPI -->
-
 ```bash
 python3 -m venv ~/.local/share/omnemo-venv
 ~/.local/share/omnemo-venv/bin/pip install git+https://github.com/GuyMannDude/omnemo

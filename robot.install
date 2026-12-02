@@ -26,8 +26,7 @@
   "before_you_start": [
     {"if": "the installing agent is Codex", "do": "It needs full access for this one job: the human starts it with `codex -s danger-full-access -a on-request`, or picks full access with /permissions. Network access alone is not enough (the skill links and MCP entry fail with 'Read-only file system')."},
     {"if": "the installing agent is OpenCode", "do": "The human must run `opencode auth login` in a real terminal first; an agent cannot type the provider key."},
-    {"if": "an older Omnemo copy or folder is on the computer", "do": "Ignore it. Install from GitHub main."},
-    {"if": "you are tempted to `pip install omnemo`", "do": "Don't: the PyPI package is 0.2.0, older than main."}
+    {"if": "an older Omnemo copy or folder is on the computer", "do": "Ignore it. Install from GitHub main."}
   ],
 
   "steps": [
