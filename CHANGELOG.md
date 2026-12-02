@@ -1,14 +1,18 @@
 # Omnemo Changelog
 
-## Unreleased
+## 0.2.1 — 2026-12-01
 
+- **Last release check, run on the real laptop (2026-12-01).** After the
+  update from the Omarchy 4.5 release candidate to 4.5.0 stable, the bar
+  widget files and the warm-up service were still in place, the warm-up
+  ran clean on the next boot, and recall worked. The widget was not on the
+  bar at the time, so its on-bar placement across an update is not tested.
+  README Status says so.
 - **Docs pass: the docs say what was tested, and nothing more.** README
   Status is rewritten from the release tests on a real Omarchy laptop
   (agent-driven install twice with no human fixes, Claude Code and Codex
   recalling each other's saves, crash, reboot, theme switch and harness
-  upgrades), names the one check not yet run (the bar widget files and
-  warm-up service after `omarchy update` on a real machine), and gains a
-  **Known limits** list. Corrections: Omnemo uses skills, user plugins and
+  upgrades) and gains a **Known limits** list. Corrections: Omnemo uses skills, user plugins and
   a systemd user unit, not hooks; the PyPI package is 0.2.0 (the docs said
   0.1.1) and still older than `main`; the 4.5 release candidate joins the
   tested versions. `docs/roadmap-v0.2.md` now says at the top that it is an

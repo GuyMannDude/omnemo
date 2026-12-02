@@ -14,8 +14,8 @@
   "name": "Omnemo",
   "tagline": "One shared memory for every AI agent harness on an Omarchy computer. Save in one, recall in any.",
   "summary": "Omnemo is a small local memory server for the AI coding agents on an Omarchy Linux computer. It stores memories in one SQLite file, embeds them with a local model, and serves four MCP tools (save, recall, search, forget) over stdio. `omnemo setup` registers that server with Claude Code, Codex, OpenCode, Crush and Gemini CLI and reads each registration back, and installs a memory skill that tells the agents when to save and when to recall. So a fact Claude Code saved is recalled by Codex the next day.",
-  "version": "0.2.1.dev4",
-  "version_note": "Install from GitHub main (INSTALL.md); main is 0.2.1.dev4. The last tagged release is v0.2.0 (2026-09-07). The PyPI package `omnemo` is 0.2.0, older than main: do not `pip install omnemo`.",
+  "version": "0.2.1",
+  "version_note": "Install from GitHub main (INSTALL.md); main is 0.2.1, tagged v0.2.1 (2026-12-01). The PyPI package `omnemo` is 0.2.0, older than main: do not `pip install omnemo`.",
   "license": "MIT",
   "homepage": "https://projectsparks.ai/omnemo",
   "source": "https://github.com/GuyMannDude/omnemo",
@@ -197,7 +197,7 @@
   },
 
   "changelog": [
-    {"version": "0.2.1.dev4 (main, unreleased)", "date": "2026-11", "changes": ["The bar widget is opt-in: `omnemo setup --bar`, `omnemo bar on|off`.", "`omnemo setup` writes the three Codex keys that make Codex wait for Omnemo and call it without a prompt.", "INSTALL: what Codex and OpenCode need before an agent can install Omnemo; how an installing agent can verify from a fresh non-interactive session.", "The memory skill's \"where we left off\" search now finds the note (search the exact words; use the note whose superseded_by is null).", "The bar widget shows `𝍇 …` until its first read answers and retries a failed first read once."]},
+    {"version": "0.2.1", "date": "2026-12-01", "changes": ["The bar widget is opt-in: `omnemo setup --bar`, `omnemo bar on|off`.", "`omnemo setup` writes the three Codex keys that make Codex wait for Omnemo and call it without a prompt.", "INSTALL: what Codex and OpenCode need before an agent can install Omnemo; how an installing agent can verify from a fresh non-interactive session.", "The memory skill's \"where we left off\" search now finds the note (search the exact words; use the note whose superseded_by is null).", "The bar widget shows `𝍇 …` until its first read answers and retries a failed first read once."]},
     {"version": "0.2.0", "date": "2026-09-07", "changes": ["save reports near-duplicates; `supersedes` replaces an old memory so recall stops serving it."]},
     {"version": "0.1.1", "date": "2026-08-30", "changes": ["`omnemo --version` reports the real version."]},
     {"version": "0.1.0", "date": "2026-08-30", "changes": ["First public release: four MCP tools, shared store, Omarchy setup, cross-harness recall proven from Claude Code to Codex."]}

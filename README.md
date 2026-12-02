@@ -114,8 +114,8 @@ the model already in the OS file cache; the first run after a reboot is slower.
 
 ## Status
 
-**`main` is the 0.2.1 release candidate (`0.2.1.dev4`); the last tagged
-release is v0.2.0.** What was tested, October to November 2026, on a real
+**The current release is v0.2.1 (2026-12-01).** What was tested, October to
+December 2026, on a real
 2016 laptop running Omarchy 4.0.6 and later the 4.5 release candidate:
 
 - **An agent installs it alone.** Told "Install Omnemo — follow INSTALL.md",
@@ -131,8 +131,11 @@ release is v0.2.0.** What was tested, October to November 2026, on a real
   without asking; Omnemo's registration held through a Claude Code and a
   Codex upgrade.
 - **`omarchy update`.** The skill survived repeated updates on an Omarchy
-  4.0.4 test machine. The check that the bar widget files and the warm-up
-  service survive an update on a real machine has not been run yet.
+  4.0.4 test machine. On the real laptop, the bar widget files and the
+  warm-up service survived the update from the 4.5 release candidate to
+  4.5.0 stable (2026-12-01), the warm-up ran clean on the next boot, and
+  recall worked after. The widget was not placed on the bar at the time,
+  so its on-bar placement across an update is not tested.
 - **Speed and size:** the table above.
 
 Earlier runs (v0.2.0, clean Omarchy 4.0.1 and 4.0.4 machines, September to
