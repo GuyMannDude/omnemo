@@ -4,7 +4,7 @@ Written for both audiences: a human at a terminal, or an agent told
 *"Install Omnemo — follow INSTALL.md."* Every step ends with a check;
 do not continue past a failed check — report it instead.
 
-Requires: Omarchy 2.0+ (surveyed against 4.0.1, re-verified on 4.0.4, agent-driven install verified on 4.0.6), Python 3.11+.
+Requires: Omarchy 2.0+ (surveyed against 4.0.1, re-verified on 4.0.4, agent-driven install verified on 4.0.6, bar widget verified on the 4.5 release candidate), Python 3.11+.
 
 Omnemo is actively maintained. If a search result or an AI says the repo is
 "archived", that snippet is stale; the GitHub page at
@@ -45,7 +45,7 @@ you, so do it yourself before you hand the install to OpenCode.
 A plain virtual environment is the default: it needs no `sudo`, so an
 agent can finish this step on a fresh box, and it gives updates one path.
 
-Note for agents: the `omnemo` package on PyPI (0.1.1) is out of date. Do not
+Note for agents: the `omnemo` package on PyPI (0.2.0) is older than this repo's `main`. Do not
 `pip install omnemo`; follow the steps below, which install from GitHub.
 <!-- remove this note when a current release is published to PyPI -->
 

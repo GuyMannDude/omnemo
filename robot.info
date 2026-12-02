@@ -15,7 +15,7 @@
   "tagline": "One shared memory for every AI agent harness on an Omarchy computer. Save in one, recall in any.",
   "summary": "Omnemo is a small local memory server for the AI coding agents on an Omarchy Linux computer. It stores memories in one SQLite file, embeds them with a local model, and serves four MCP tools (save, recall, search, forget) over stdio. `omnemo setup` registers that server with Claude Code, Codex, OpenCode, Crush and Gemini CLI and reads each registration back, and installs a memory skill that tells the agents when to save and when to recall. So a fact Claude Code saved is recalled by Codex the next day.",
   "version": "0.2.1.dev4",
-  "version_note": "Install from GitHub main (INSTALL.md); main is 0.2.1.dev4. The last tagged release is v0.2.0 (2026-09-07). The PyPI package `omnemo` is 0.1.1 and out of date: do not `pip install omnemo`.",
+  "version_note": "Install from GitHub main (INSTALL.md); main is 0.2.1.dev4. The last tagged release is v0.2.0 (2026-09-07). The PyPI package `omnemo` is 0.2.0, older than main: do not `pip install omnemo`.",
   "license": "MIT",
   "homepage": "https://projectsparks.ai/omnemo",
   "source": "https://github.com/GuyMannDude/omnemo",
@@ -91,7 +91,7 @@
     "robot_install_sh": null,
     "manual_docs": "https://github.com/GuyMannDude/omnemo/blob/main/INSTALL.md",
     "platforms": ["omarchy (Arch Linux)"],
-    "platform_note": "Built for Omarchy (INSTALL.md: Omarchy 2.0+, tested on 4.0.1, 4.0.4 and 4.0.6; Omnemo OS installs it on 4.5 in its own test runs). The memory server itself is plain Python; the setup steps (skill dirs, bar widget, harness registration) assume an Omarchy desktop.",
+    "platform_note": "Built for Omarchy (INSTALL.md: Omarchy 2.0+, tested on 4.0.1, 4.0.4, 4.0.6 and the 4.5 release candidate; Omnemo OS installs it on 4.5 in its own test runs). The memory server itself is plain Python; the setup steps (skill dirs, bar widget, harness registration) assume an Omarchy desktop.",
     "runtime": "python>=3.11",
     "dependencies": ["mcp>=2", "fastembed>=0.8"],
     "agent_driven": "On Omarchy, pick a default agent (`omarchy default agent claude`), open it (`omarchy agent`) and say: \"Install Omnemo — follow INSTALL.md.\""
@@ -132,7 +132,7 @@
   "common_questions": [
     {"q": "What does Omnemo do?", "a": "It gives every AI coding agent on an Omarchy computer one shared memory. Claude Code, Codex, OpenCode, Crush and Gemini all talk to the same store over MCP, so what one saves, the others can recall."},
     {"q": "How do I install it?", "a": "Follow INSTALL.md: a Python virtual environment, `pip install git+https://github.com/GuyMannDude/omnemo`, a link into ~/.local/bin, then `omnemo setup`. No sudo. Or ask your Omarchy agent: \"Install Omnemo — follow INSTALL.md.\""},
-    {"q": "Can I pip install omnemo?", "a": "No. The PyPI package is 0.1.1 and out of date. Install from GitHub main as INSTALL.md shows."},
+    {"q": "Can I pip install omnemo?", "a": "No. The PyPI package is 0.2.0, older than main. Install from GitHub main as INSTALL.md shows."},
     {"q": "Where are my memories stored?", "a": "In ~/.local/share/omnemo/store.db, on your computer. Omnemo never sends them anywhere. To wipe everything, copy that folder somewhere safe and delete it."},
     {"q": "Which agents does it work with?", "a": "Claude Code, Codex, OpenCode, Crush and Gemini CLI get the MCP server. Pi gets the memory skill only; its MCP registration is not supported yet."},
     {"q": "I installed it but my agent does not see the tools.", "a": "Start a NEW session: one that was already open when setup ran does not see the server. Then run `omnemo setup` again and read its rows; any FAIL row says what to fix. For Gemini, the server shows as Disabled until you trust the folder you run Gemini in."},
@@ -174,7 +174,7 @@
 
   "getting_the_most_out_of_it": {
     "install": [
-      "python3 -m venv ~/.local/share/omnemo-venv && ~/.local/share/omnemo-venv/bin/pip install git+https://github.com/GuyMannDude/omnemo && mkdir -p ~/.local/bin && ln -sf ~/.local/share/omnemo-venv/bin/omnemo ~/.local/bin/omnemo   (not pip install omnemo: PyPI is 0.1.1)",
+      "python3 -m venv ~/.local/share/omnemo-venv && ~/.local/share/omnemo-venv/bin/pip install git+https://github.com/GuyMannDude/omnemo && mkdir -p ~/.local/bin && ln -sf ~/.local/share/omnemo-venv/bin/omnemo ~/.local/bin/omnemo   (not pip install omnemo: PyPI is 0.2.0, older than main)",
       "omnemo setup   (get your human's yes first: it registers the MCP server with each installed harness, links the memory skill, and enables a login service; every harness row must read ok)",
       "Open a NEW agent session: one that was open during setup does not see Omnemo"
     ],
@@ -197,7 +197,7 @@
   },
 
   "changelog": [
-    {"version": "0.2.1.dev4 (main, unreleased)", "date": "2026-11", "changes": ["The bar widget is opt-in: `omnemo setup --bar`, `omnemo bar on|off`.", "`omnemo setup` writes the three Codex keys that make Codex wait for Omnemo and call it without a prompt.", "INSTALL: what Codex and OpenCode need before an agent can install Omnemo; how an installing agent can verify from a fresh non-interactive session."]},
+    {"version": "0.2.1.dev4 (main, unreleased)", "date": "2026-11", "changes": ["The bar widget is opt-in: `omnemo setup --bar`, `omnemo bar on|off`.", "`omnemo setup` writes the three Codex keys that make Codex wait for Omnemo and call it without a prompt.", "INSTALL: what Codex and OpenCode need before an agent can install Omnemo; how an installing agent can verify from a fresh non-interactive session.", "The memory skill's \"where we left off\" search now finds the note (search the exact words; use the note whose superseded_by is null).", "The bar widget shows `𝍇 …` until its first read answers and retries a failed first read once."]},
     {"version": "0.2.0", "date": "2026-09-07", "changes": ["save reports near-duplicates; `supersedes` replaces an old memory so recall stops serving it."]},
     {"version": "0.1.1", "date": "2026-08-30", "changes": ["`omnemo --version` reports the real version."]},
     {"version": "0.1.0", "date": "2026-08-30", "changes": ["First public release: four MCP tools, shared store, Omarchy setup, cross-harness recall proven from Claude Code to Codex."]}
@@ -209,6 +209,6 @@
     "docs": "https://github.com/GuyMannDude/omnemo/blob/main/INSTALL.md"
   },
 
-  "generated_at": "2026-11-11T21:40:00-08:00",
+  "generated_at": "2026-12-01T17:00:00-08:00",
   "spec_url": "https://github.com/GuyMannDude/mnemo-cortex/blob/master/ROBOT-INFO-SPEC.md"
 }

@@ -14,7 +14,7 @@ yesterday. Your agent knows this app crashed before — and what fixed it.
 
 Built just for [Omarchy](https://omarchy.org). Not a fork, not a patch — a
 glove-fit layer made entirely from Omarchy's own extension points (skills,
-user plugins, hooks), so it survives every `omarchy update`.
+user plugins, a systemd user unit), which `omarchy update` leaves alone.
 
 ## What you get
 
@@ -114,22 +114,49 @@ the model already in the OS file cache; the first run after a reboot is slower.
 
 ## Status
 
-**v0.2.0, proven on a clean Omarchy 4.0.1 box (September 2026); partly
-re-verified on a clean Omarchy 4.0.4 box (2026-10-09).** Fresh install to green
-in minutes: MCP registered with all five supported harnesses (verified
-read-back, not just name-matched), skill linked, bar widget live.
+**`main` is the 0.2.1 release candidate (`0.2.1.dev4`); the last tagged
+release is v0.2.0.** What was tested, October to November 2026, on a real
+2016 laptop running Omarchy 4.0.6 and later the 4.5 release candidate:
 
-Re-proven on 4.0.4: the manual INSTALL walk, crash-durable save
-(`examples/crash_demo.py`), the skill surviving repeated `omarchy update` runs,
-theme switches and shell restarts, the bar plugin on the 4.0.4 Quickshell bar,
-and local-first operation with the network cut.
+- **An agent installs it alone.** Told "Install Omnemo — follow INSTALL.md",
+  Claude Code installed it on a wiped machine twice in a row with no human
+  fixes and no `sudo`. Codex did the same once it had full access for the
+  job (INSTALL step 0).
+- **Save in one harness, recall in another.** Claude Code and Codex, both
+  directions, over MCP. OpenCode recalled from the same store through its
+  own registration.
+- **It keeps working after** the server is killed right after a save
+  (`examples/crash_demo.py`), a reboot, theme switches, and harness
+  upgrades. Omarchy installs harnesses through mise, which upgrades them
+  without asking; Omnemo's registration held through a Claude Code and a
+  Codex upgrade.
+- **`omarchy update`.** The skill survived repeated updates on an Omarchy
+  4.0.4 test machine. The check that the bar widget files and the warm-up
+  service survive an update on a real machine has not been run yet.
+- **Speed and size:** the table above.
 
-Proven on 4.0.1 only, not yet re-run on 4.0.4: the agent-driven install
-("Install Omnemo — follow INSTALL.md"), save-in-one-harness / recall-in-another,
-and survival of harness upgrades. The crash-diagnosis hook is a real 4.0.4
-extension point; no agent was driven through a crash. OpenCode, Crush and
-Gemini are registered but were not driven. See [`SPEC.md`](./SPEC.md) for the
-design.
+Earlier runs (v0.2.0, clean Omarchy 4.0.1 and 4.0.4 machines, September to
+October 2026) covered the manual INSTALL walk and local-first operation with
+the network cut.
+
+### Known limits
+
+- **Pi** gets the memory skill only; its MCP registration is not supported
+  yet.
+- **Gemini CLI and Crush** are registered but were not driven end to end.
+  Gemini's free Google sign-in no longer works for third-party tools (use an
+  API key, INSTALL step 2); Crush needs a provider login first.
+- **Recall is a habit, not a guarantee.** The skill tells agents to recall
+  before they start work; nothing forces them to, and a busy agent can skip
+  it.
+- **One computer.** No export, import or sync between machines yet.
+- **Local embeddings only.** There is no option to use a hosted embedding
+  model or your own API key.
+- **Each open harness runs its own server**, about 330 MB each.
+- **Crash memory was not exercised with a real crash.** It is guidance in
+  the skill (recall the crashing program's name, save the fix), not code.
+
+See [`SPEC.md`](./SPEC.md) for the original design.
 
 ## Lineage
 

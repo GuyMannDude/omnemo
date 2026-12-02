@@ -1,5 +1,12 @@
 # Omnemo v0.2 — Rituals (draft roadmap)
 
+> **Not built. A design draft from 2026-08-31, kept for the record.** There
+> is no `omnemo rituals` command; none of the commands below exist. What
+> shipped instead: v0.2.0 added `supersedes`, and the open and close habits
+> live as "Session bookends" in the memory skill
+> (`omnemo/omarchy/assets/skill/SKILL.md`). For what Omnemo does today, read
+> the README and INSTALL.md.
+
 *Direction set 2026-08-31. Everything here is **opt-in** — offered, never
 burnt in. A user who wants bare save/recall keeps exactly that. Max options,
 zero ceremony imposed.*
