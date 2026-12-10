@@ -27,6 +27,10 @@ def _import_text_embedding():
       to Microsoft.
     - HF_HUB_DISABLE_TELEMETRY: huggingface_hub otherwise fetches a list of
       AI agents to name in its download requests, and caches it.
+    - HF_XET_TELEMETRY_ENABLED=0: hf_xet otherwise sends a transfer summary
+      (byte counts, speeds) to the Xet storage service after the model
+      download. hf_xet 1.8.2 also honours HF_HUB_DISABLE_TELEMETRY, but
+      its own code calls that "temporary", so its switch is set too.
     - HF_HOME: what huggingface_hub still writes (the xet download log)
       goes under Omnemo's cache, not the shared ~/.cache/huggingface.
     - FASTEMBED_CACHE_PATH: the model goes under Omnemo's cache. fastembed's
@@ -37,6 +41,7 @@ def _import_text_embedding():
     """
     os.environ.setdefault("ORT_DISABLE_TELEMETRY", "1")
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+    os.environ.setdefault("HF_XET_TELEMETRY_ENABLED", "0")
     os.environ.setdefault("HF_HOME", str(cache_dir() / "huggingface"))
     os.environ.setdefault("FASTEMBED_CACHE_PATH", str(cache_dir() / "fastembed"))
     from fastembed import TextEmbedding  # deferred: heavy import

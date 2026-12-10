@@ -7,7 +7,9 @@
   `ORT_DISABLE_TELEMETRY=1` (onnxruntime otherwise writes a device id to
   `~/.cache/Microsoft/DeveloperTools/.onnxruntime` and sends usage events
   to Microsoft), `HF_HUB_DISABLE_TELEMETRY=1` (huggingface_hub otherwise
-  fetches and caches a list of AI agents), and `HF_HOME` to
+  fetches and caches a list of AI agents), `HF_XET_TELEMETRY_ENABLED=0`
+  (hf_xet otherwise sends a transfer summary to the Xet storage service
+  after the model download), and `HF_HOME` to
   `~/.cache/omnemo/huggingface` (the xet download log goes there). A value
   you set yourself wins. `omnemo disconnect --all-pieces` now removes
   `~/.cache/omnemo` and names, without removing, the two shared folders

@@ -10,6 +10,7 @@ from omnemo import embedder
 VARS = (
     "ORT_DISABLE_TELEMETRY",
     "HF_HUB_DISABLE_TELEMETRY",
+    "HF_XET_TELEMETRY_ENABLED",
     "HF_HOME",
     "FASTEMBED_CACHE_PATH",
 )
@@ -61,6 +62,7 @@ def test_switches_are_set_before_fastembed_loads(monkeypatch, tmp_path):
     assert seen == [{
         "ORT_DISABLE_TELEMETRY": "1",
         "HF_HUB_DISABLE_TELEMETRY": "1",
+        "HF_XET_TELEMETRY_ENABLED": "0",
         "HF_HOME": str(tmp_path / "cache" / "omnemo" / "huggingface"),
         "FASTEMBED_CACHE_PATH": str(tmp_path / "cache" / "omnemo" / "fastembed"),
     }]
