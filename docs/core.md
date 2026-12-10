@@ -116,8 +116,8 @@ half_life_multiplier = 10.0
 
 Default embedder is [fastembed](https://pypi.org/project/fastembed/)
 running `BAAI/bge-small-en-v1.5` locally (ONNX). **First run downloads
-the model** (~100 MB, to fastembed's cache); after that everything is
-offline. `omnemo serve` warms the embedder at start so the first recall
+the model** (about 65 MB, to `~/.cache/omnemo/fastembed`); after that
+everything is offline. `omnemo serve` warms the embedder at start so the first recall
 is not paying model-load time.
 
 ## CLI

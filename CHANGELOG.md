@@ -11,8 +11,13 @@
   `~/.cache/omnemo/huggingface` (the xet download log goes there). A value
   you set yourself wins. `omnemo disconnect --all-pieces` now removes
   `~/.cache/omnemo` and names, without removing, the two shared folders
-  earlier versions wrote to, if they exist. The language model itself
-  still downloads to fastembed's default, `/tmp/fastembed_cache`.
+  earlier versions wrote to, if they exist.
+- **The language model downloads once, to `~/.cache/omnemo/fastembed`.**
+  It used to go to fastembed's default, `/tmp/fastembed_cache`; where
+  `/tmp` is emptied at boot (tmpfs), the "one-time" download of about
+  65 MB repeated after every reboot. `omnemo disconnect --all-pieces`
+  removes it with the rest of `~/.cache/omnemo`. After updating, the model
+  downloads once more into the new place.
 
 - **0.2.1 is on PyPI.** The PyPI package `omnemo` now carries 0.2.1, built
   from the v0.2.1 tag. The "do not `pip install omnemo`" notes are out of

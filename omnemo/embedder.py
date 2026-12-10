@@ -29,12 +29,16 @@ def _import_text_embedding():
       AI agents to name in its download requests, and caches it.
     - HF_HOME: what huggingface_hub still writes (the xet download log)
       goes under Omnemo's cache, not the shared ~/.cache/huggingface.
+    - FASTEMBED_CACHE_PATH: the model goes under Omnemo's cache. fastembed's
+      default is the temp dir, which a tmpfs /tmp empties at every boot,
+      so the "one-time" download would repeat after each reboot.
 
     A value the user already set wins.
     """
     os.environ.setdefault("ORT_DISABLE_TELEMETRY", "1")
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
     os.environ.setdefault("HF_HOME", str(cache_dir() / "huggingface"))
+    os.environ.setdefault("FASTEMBED_CACHE_PATH", str(cache_dir() / "fastembed"))
     from fastembed import TextEmbedding  # deferred: heavy import
 
     return TextEmbedding
@@ -60,8 +64,8 @@ class Embedder(Protocol):
 class FastEmbedEmbedder:
     """Local ONNX embedder via the fastembed package.
 
-    The model is downloaded once to fastembed's cache on first use; after
-    that everything runs offline.
+    The model is downloaded once to Omnemo's cache (~/.cache/omnemo/fastembed)
+    on first use; after that everything runs offline.
     """
 
     def __init__(self, model_name: str = "BAAI/bge-small-en-v1.5") -> None:
