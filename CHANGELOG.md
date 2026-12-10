@@ -1,7 +1,19 @@
 # Omnemo Changelog
 
-## Unreleased
+## 0.2.2 — 2026-12-10
 
+- **What 0.2.1 and earlier did, in plain words.** Omnemo's own code sent
+  nothing. Two things it depends on did, by default: onnxruntime (the part
+  that runs the language model) reported usage to Microsoft, and Hugging
+  Face's download tools sent a transfer summary after the one-time model
+  download. From the published source of both, what went out was a hashed
+  device id, the operating system, CPU and memory size, the process name,
+  hashes and the file name of the language model, and error messages. Your
+  memories and their text were not part of it. This comes from reading the
+  source, not from capturing network traffic. 0.2.2 switches both off
+  before they load. If you installed an earlier version, updating is the
+  fix; `omnemo disconnect --all-pieces` names the two folders the earlier
+  versions left behind so you can remove them.
 - **The embedder no longer leaves files outside Omnemo's folders, and its
   dependencies' telemetry is off.** Before fastembed loads, Omnemo sets
   `ORT_DISABLE_TELEMETRY=1` (onnxruntime otherwise writes a device id to

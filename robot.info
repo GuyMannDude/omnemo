@@ -14,8 +14,8 @@
   "name": "Omnemo",
   "tagline": "One shared memory for every AI agent harness on an Omarchy computer. Save in one, recall in any.",
   "summary": "Omnemo is a small local memory server for the AI coding agents on an Omarchy Linux computer. It stores memories in one SQLite file, embeds them with a local model, and serves four MCP tools (save, recall, search, forget) over stdio. `omnemo setup` registers that server with Claude Code, Codex, OpenCode, Crush and Gemini CLI and reads each registration back, and installs a memory skill that tells the agents when to save and when to recall. So a fact Claude Code saved is recalled by Codex the next day.",
-  "version": "0.2.1",
-  "version_note": "Install from GitHub main (INSTALL.md); main is 0.2.1, tagged v0.2.1 (2026-12-01). The PyPI package `omnemo` is 0.2.1, the same code as the v0.2.1 tag.",
+  "version": "0.2.2",
+  "version_note": "Install from GitHub main (INSTALL.md); main is 0.2.2, tagged v0.2.2 (2026-12-10). The PyPI package `omnemo` is 0.2.2, the same code as the v0.2.2 tag. 0.2.1 and earlier let two dependencies report usage by default: update older installs.",
   "license": "MIT",
   "homepage": "https://projectsparks.ai/omnemo",
   "source": "https://github.com/GuyMannDude/omnemo",
@@ -117,6 +117,7 @@
     "auth": "None: a local stdio server started by the harness itself, never listening on a network port.",
     "outbound_calls": [
       "Model download, once: fastembed fetches the embedding model on first use. After that Omnemo works with the network off.",
+      "Dependencies: from 0.2.2 Omnemo switches off the default usage reporting of onnxruntime (to Microsoft) and of Hugging Face's download tools before they load (ORT_DISABLE_TELEMETRY, HF_HUB_DISABLE_TELEMETRY, HF_XET_TELEMETRY_ENABLED). 0.2.1 and earlier did not: those two reported a hashed device id, OS, CPU, memory size and model hashes, not memory text (from their source; no traffic capture).",
       "Note: Omnemo sends nothing anywhere, but when an agent reads a memory to answer you, that agent's AI service sees the memory, like anything else you type to it."
     ]
   },
@@ -132,7 +133,7 @@
   "common_questions": [
     {"q": "What does Omnemo do?", "a": "It gives every AI coding agent on an Omarchy computer one shared memory. Claude Code, Codex, OpenCode, Crush and Gemini all talk to the same store over MCP, so what one saves, the others can recall."},
     {"q": "How do I install it?", "a": "Follow INSTALL.md: a Python virtual environment, `pip install git+https://github.com/GuyMannDude/omnemo`, a link into ~/.local/bin, then `omnemo setup`. No sudo. Or ask your Omarchy agent: \"Install Omnemo — follow INSTALL.md.\""},
-    {"q": "Can I pip install omnemo?", "a": "The PyPI package is 0.2.1, the same code as the v0.2.1 tag, so it installs the released version. The tested path is still INSTALL.md: it installs from GitHub main into a venv and gives updates one path."},
+    {"q": "Can I pip install omnemo?", "a": "The PyPI package is 0.2.2, the same code as the v0.2.2 tag, so it installs the released version. The tested path is still INSTALL.md: it installs from GitHub main into a venv and gives updates one path."},
     {"q": "Where are my memories stored?", "a": "In ~/.local/share/omnemo/store.db, on your computer. Omnemo never sends them anywhere. To wipe everything, copy that folder somewhere safe and delete it."},
     {"q": "Which agents does it work with?", "a": "Claude Code, Codex, OpenCode, Crush and Gemini CLI get the MCP server. Pi gets the memory skill only; its MCP registration is not supported yet."},
     {"q": "I installed it but my agent does not see the tools.", "a": "Start a NEW session: one that was already open when setup ran does not see the server. Then run `omnemo setup` again and read its rows; any FAIL row says what to fix. For Gemini, the server shows as Disabled until you trust the folder you run Gemini in."},
@@ -197,6 +198,7 @@
   },
 
   "changelog": [
+    {"version": "0.2.2", "date": "2026-12-10", "changes": ["Dependency usage reporting is off before the embedder loads: onnxruntime (to Microsoft) and Hugging Face download tools. 0.2.1 and earlier left both on.", "Nothing is written outside Omnemo's folders: the model and download logs live in ~/.cache/omnemo.", "The language model downloads once, to ~/.cache/omnemo/fastembed, instead of /tmp (where it could repeat after every reboot).", "`omnemo disconnect --all-pieces` removes ~/.cache/omnemo and names the two shared folders earlier versions wrote to."]},
     {"version": "0.2.1", "date": "2026-12-01", "changes": ["The bar widget is opt-in: `omnemo setup --bar`, `omnemo bar on|off`.", "`omnemo setup` writes the three Codex keys that make Codex wait for Omnemo and call it without a prompt.", "INSTALL: what Codex and OpenCode need before an agent can install Omnemo; how an installing agent can verify from a fresh non-interactive session.", "The memory skill's \"where we left off\" search now finds the note (search the exact words; use the note whose superseded_by is null).", "The bar widget shows `𝍇 …` until its first read answers and retries a failed first read once."]},
     {"version": "0.2.0", "date": "2026-09-07", "changes": ["save reports near-duplicates; `supersedes` replaces an old memory so recall stops serving it."]},
     {"version": "0.1.1", "date": "2026-08-30", "changes": ["`omnemo --version` reports the real version."]},

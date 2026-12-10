@@ -47,7 +47,7 @@ There's nothing new to learn. Talk to your AI helper (Claude, Codex, OpenCode or
 
 - **Want something gone?** Just say so: "forget that I…". Your helper finds it, confirms which one, removes it, and tells you.
 - **Personal things** (health, money, family): your helper asks before it saves them.
-- **Where it lives:** in one folder on this computer, `~/.local/share/omnemo`. Omnemo itself sends nothing anywhere. When your helper reads a memory to answer you, its AI service sees that memory, the same as anything you type to it.
+- **Where it lives:** in one folder on this computer, `~/.local/share/omnemo`. Omnemo sends nothing anywhere, and it switches off the usage reporting that two of its building blocks (onnxruntime and Hugging Face's download tools) do by default. The one time it uses the network is the first run, to download its language model. When your helper reads a memory to answer you, its AI service sees that memory, the same as anything you type to it.
 - **Starting fresh:** to wipe everything, copy that folder somewhere safe, then delete it.
 
 ## Prove it
@@ -114,7 +114,12 @@ the model already in the OS file cache; the first run after a reboot is slower.
 
 ## Status
 
-**The current release is v0.2.1 (2026-12-01).** What was tested, October to
+**The current release is v0.2.2 (2026-12-10).** It differs from v0.2.1 in
+one thing: the usage reporting of two dependencies is switched off and
+their files stay inside Omnemo's own cache folder (CHANGELOG). That change
+was checked on an Ubuntu laptop (a clean home folder before and after, and
+the test suite); it has not been run on an Omarchy machine, and no network
+traffic was captured. What was tested with v0.2.1 and earlier, October to
 December 2026, on a real
 2016 laptop running Omarchy 4.0.6 and later the 4.5 release candidate:
 

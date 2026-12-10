@@ -4,7 +4,7 @@
 
 Omnemo is the memory core of Mnemo Cortex, cut down to just memory and fitted to Omarchy through its own extension points (skills, user plugins, a systemd user unit), so it survives `omarchy update`. Recall ranks by meaning (local embeddings, default `BAAI/bge-small-en-v1.5`), recency, category importance and recall count; memories in different categories fade at different rates, and everything is tunable in `~/.config/omnemo/config.toml`. A save is on disk when the call returns.
 
-Install from GitHub `main` by following INSTALL.md (no sudo, no prompts). The PyPI package `omnemo` is 0.2.1, the same code as the v0.2.1 tag; the INSTALL.md steps are the tested path. Before installing, get your human's yes: setup registers an MCP server in each installed agent's config and adds a login service. Main is 0.2.1, tagged v0.2.1 (2026-12-01).
+Install from GitHub `main` by following INSTALL.md (no sudo, no prompts). The PyPI package `omnemo` is 0.2.2, the same code as the v0.2.2 tag; the INSTALL.md steps are the tested path. Before installing, get your human's yes: setup registers an MCP server in each installed agent's config and adds a login service. Main is 0.2.2, tagged v0.2.2 (2026-12-10). 0.2.1 and earlier let two dependencies (onnxruntime, Hugging Face download tools) report usage by default; 0.2.2 switches that off, so update older installs.
 
 ## Getting the most out of it
 
