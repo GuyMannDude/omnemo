@@ -79,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     p_disc = sub.add_parser("disconnect", help="unregister from every harness")
     p_disc.add_argument(
         "--all-pieces", action="store_true",
-        help="also remove skill links, bar plugin, and warm-up unit",
+        help="also remove skill links, bar plugin, warm-up unit, and Omnemo's cache",
     )
 
     args = parser.parse_args(argv)

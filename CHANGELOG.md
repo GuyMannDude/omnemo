@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **The embedder no longer leaves files outside Omnemo's folders, and its
+  dependencies' telemetry is off.** Before fastembed loads, Omnemo sets
+  `ORT_DISABLE_TELEMETRY=1` (onnxruntime otherwise writes a device id to
+  `~/.cache/Microsoft/DeveloperTools/.onnxruntime` and sends usage events
+  to Microsoft), `HF_HUB_DISABLE_TELEMETRY=1` (huggingface_hub otherwise
+  fetches and caches a list of AI agents), and `HF_HOME` to
+  `~/.cache/omnemo/huggingface` (the xet download log goes there). A value
+  you set yourself wins. `omnemo disconnect --all-pieces` now removes
+  `~/.cache/omnemo` and names, without removing, the two shared folders
+  earlier versions wrote to, if they exist. The language model itself
+  still downloads to fastembed's default, `/tmp/fastembed_cache`.
+
 - **0.2.1 is on PyPI.** The PyPI package `omnemo` now carries 0.2.1, built
   from the v0.2.1 tag. The "do not `pip install omnemo`" notes are out of
   INSTALL.md, llms.txt, robot.info and robot.install. The documented

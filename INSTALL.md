@@ -163,7 +163,7 @@ deleted Omnemo would refuse to start until that entry is gone.
 
 ```bash
 omnemo bar off   # frees the widget's spot on the bar; a no-op if it was never there
-omnemo disconnect --all-pieces   # unregister harnesses, remove links/plugin/unit
+omnemo disconnect --all-pieces   # unregister harnesses, remove links/plugin/unit/cache
 rm ~/.local/bin/omnemo && rm -rf ~/.local/share/omnemo-venv   # or: pipx uninstall omnemo
 ```
 

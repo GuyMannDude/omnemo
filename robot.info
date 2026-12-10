@@ -53,7 +53,7 @@
       {"command": "omnemo setup [--bar]", "purpose": "Install skill, bar widget files, warm-up unit, and register with every installed harness. --bar also puts the widget on the bar."},
       {"command": "omnemo bar on|off", "purpose": "Put the memory widget on the Omarchy bar, or take it off."},
       {"command": "omnemo connect", "purpose": "Register the MCP server with every installed harness (setup does this too)."},
-      {"command": "omnemo disconnect [--all-pieces]", "purpose": "Unregister from every harness; --all-pieces also removes the skill links, bar widget files and warm-up unit. Never touches the memory store."},
+      {"command": "omnemo disconnect [--all-pieces]", "purpose": "Unregister from every harness; --all-pieces also removes the skill links, bar widget files, warm-up unit and ~/.cache/omnemo. Never touches the memory store."},
       {"command": "omnemo --version", "purpose": "Print the installed version."}
     ]
   },

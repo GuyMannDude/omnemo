@@ -24,6 +24,8 @@ import subprocess
 from importlib import resources
 from pathlib import Path
 
+from ..config import cache_dir
+
 from .harnesses import (
     HarnessResult,
     _merge_json_key,
@@ -45,6 +47,10 @@ PLUGIN_ID = "omnemo.memory"
 UNIT_NAME = "omnemo-warm.service"
 SHELL_JSON = ".config/omarchy/shell.json"
 BAR_SECTION = "right"
+SHARED_LEFTOVERS = [
+    ".cache/Microsoft/DeveloperTools/.onnxruntime",
+    ".cache/huggingface",
+]
 
 
 def _copy_asset_tree(asset: str, dest: Path) -> None:
@@ -204,8 +210,10 @@ def setup(home: Path | None = None, bar: bool = False) -> tuple[list[str], list[
 
 
 def teardown(home: Path | None = None) -> tuple[list[str], list[HarnessResult]]:
-    """`omnemo disconnect --all-pieces` support: remove links, plugin, unit.
-    The skill copy and the store are left in place (they are the user's)."""
+    """`omnemo disconnect --all-pieces` support: remove links, plugin, unit,
+    and Omnemo's cache folder. The skill copy and the store are left in
+    place (they are the user's)."""
+    cache = cache_dir() if home is None else home / ".cache" / "omnemo"
     home = home or Path.home()
     lines: list[str] = []
     skill_home = home / ".local/share/omnemo/skill"
@@ -226,4 +234,16 @@ def teardown(home: Path | None = None) -> tuple[list[str], list[HarnessResult]]:
         )
         unit.unlink()
         lines.append(f"warm-up: removed {unit}")
+    # A cache problem must never block the harness disconnect below.
+    try:
+        if cache.is_dir() and not cache.is_symlink():
+            shutil.rmtree(cache)
+            lines.append(f"cache: removed {cache}")
+    except Exception as e:
+        lines.append(f"[fail] cache: {e!r}")
+    # Omnemo 0.2.1 and earlier let its dependencies write here. Other apps
+    # may share these folders, so they are named, never removed.
+    for rel in SHARED_LEFTOVERS:
+        if (home / rel).exists():
+            lines.append(f"left alone (other apps may use it): {home / rel}")
     return lines, disconnect_all(home=home)

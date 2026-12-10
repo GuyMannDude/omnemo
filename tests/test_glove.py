@@ -87,6 +87,65 @@ def test_teardown_removes_only_ours(tmp_path, monkeypatch):
     assert (tmp_path / ".local/share/omnemo/skill/SKILL.md").exists()
 
 
+def test_teardown_removes_our_cache_and_names_shared_leftovers(tmp_path, monkeypatch):
+    from omnemo.omarchy import harnesses as h
+
+    monkeypatch.setattr(h.shutil, "which", lambda name: None)
+    ours = tmp_path / ".cache/omnemo/huggingface/xet/logs"
+    ours.mkdir(parents=True)
+    shared = [tmp_path / rel for rel in glove.SHARED_LEFTOVERS]
+    for d in shared:
+        d.mkdir(parents=True)
+        (d / "keep").write_text("another app's")
+    lines, _results = glove.teardown(home=tmp_path)
+    assert not (tmp_path / ".cache/omnemo").exists()
+    assert f"cache: removed {tmp_path / '.cache/omnemo'}" in lines
+    for d in shared:
+        assert (d / "keep").read_text() == "another app's"
+        assert f"left alone (other apps may use it): {d}" in lines
+
+
+def test_teardown_quiet_when_nothing_left(tmp_path, monkeypatch):
+    from omnemo.omarchy import harnesses as h
+
+    monkeypatch.setattr(h.shutil, "which", lambda name: None)
+    lines, _results = glove.teardown(home=tmp_path)
+    assert not any(line.startswith(("cache:", "left alone")) for line in lines)
+
+
+def test_teardown_cache_trouble_still_disconnects(tmp_path, monkeypatch):
+    from omnemo.omarchy import harnesses as h
+
+    monkeypatch.setattr(h.shutil, "which", lambda name: None)
+    called = []
+    monkeypatch.setattr(glove, "disconnect_all", lambda home: called.append(home) or [])
+    target = tmp_path / "elsewhere"
+    target.mkdir()
+    (target / "keep").write_text("not ours")
+    (tmp_path / ".cache").mkdir()
+    (tmp_path / ".cache/omnemo").symlink_to(target)
+    lines, _results = glove.teardown(home=tmp_path)
+    assert called == [tmp_path]
+    assert (target / "keep").read_text() == "not ours"
+    assert (tmp_path / ".cache/omnemo").is_symlink()
+    # A link to somewhere else is not ours: skipped quietly, not a failure.
+    assert not any(line.startswith(("cache:", "[fail] cache")) for line in lines)
+
+    # A real cache folder that cannot be removed: reported, and the
+    # disconnect still runs.
+    (tmp_path / ".cache/omnemo").unlink()
+    (tmp_path / ".cache/omnemo").mkdir()
+
+    def refuse(path):
+        raise PermissionError(path)
+
+    monkeypatch.setattr(glove.shutil, "rmtree", refuse)
+    called.clear()
+    lines, _results = glove.teardown(home=tmp_path)
+    assert called == [tmp_path]
+    assert any(line.startswith("[fail] cache: PermissionError") for line in lines)
+
+
 # ---------- bar widget opt-in (#1) ----------
 
 SHELL = {

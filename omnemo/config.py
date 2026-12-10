@@ -33,6 +33,13 @@ def data_dir() -> Path:
     return Path(base) / "omnemo"
 
 
+def cache_dir() -> Path:
+    """Omnemo's own cache folder: what its dependencies download or log.
+    Safe to delete; nothing in it is the user's."""
+    base = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
+    return Path(base) / "omnemo"
+
+
 def store_path() -> Path:
     return data_dir() / "store.db"
 

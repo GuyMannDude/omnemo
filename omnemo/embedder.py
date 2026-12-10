@@ -5,12 +5,39 @@ under a different one — mixing embedders fragments the vector space and
 silently breaks recall.
 
 No provider API keys are ever read from the environment; embedding never
-leaves the machine (fastembed's one-time model download excepted).
+leaves the machine (fastembed's one-time model download excepted), and
+the dependencies' telemetry is switched off (see _import_text_embedding).
 """
 
 from __future__ import annotations
 
+import os
 from typing import Protocol
+
+from .config import cache_dir
+
+
+def _import_text_embedding():
+    """Import fastembed's TextEmbedding with its dependencies kept in
+    Omnemo's own folders. Must run before onnxruntime or huggingface_hub
+    loads: both read these variables once, at start-up.
+
+    - ORT_DISABLE_TELEMETRY: onnxruntime otherwise writes a device id to
+      ~/.cache/Microsoft/DeveloperTools/.onnxruntime and sends usage events
+      to Microsoft.
+    - HF_HUB_DISABLE_TELEMETRY: huggingface_hub otherwise fetches a list of
+      AI agents to name in its download requests, and caches it.
+    - HF_HOME: what huggingface_hub still writes (the xet download log)
+      goes under Omnemo's cache, not the shared ~/.cache/huggingface.
+
+    A value the user already set wins.
+    """
+    os.environ.setdefault("ORT_DISABLE_TELEMETRY", "1")
+    os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+    os.environ.setdefault("HF_HOME", str(cache_dir() / "huggingface"))
+    from fastembed import TextEmbedding  # deferred: heavy import
+
+    return TextEmbedding
 
 
 class Embedder(Protocol):
@@ -51,7 +78,7 @@ class FastEmbedEmbedder:
         if self._dim is None:
             # Known models: read the dimension from fastembed's registry so
             # opening a store (which checks it) never forces a model load.
-            from fastembed import TextEmbedding
+            TextEmbedding = _import_text_embedding()
 
             for entry in TextEmbedding.list_supported_models():
                 if entry["model"] == self._model_name:
@@ -64,7 +91,7 @@ class FastEmbedEmbedder:
 
     def warm_up(self) -> None:
         if self._model is None:
-            from fastembed import TextEmbedding  # deferred: heavy import
+            TextEmbedding = _import_text_embedding()
 
             self._model = TextEmbedding(model_name=self._model_name)
             self._dim = len(next(iter(self._model.embed(["warm up"]))))
